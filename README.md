@@ -1,0 +1,2 @@
+# lista-bagaj
+NECESAR
