@@ -1,0 +1,411 @@
+
+<style>
+:root {
+  --sea1: #0a3d6b;
+  --sea2: #1565a8;
+  --sea3: #2e86c1;
+  --sand: #f0c97a;
+  --card-bg: #0d5499;
+  --card-border: #2e86c1;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wrap {
+  background: linear-gradient(180deg, #0a3d6b 0%, #1565a8 30%, #2e86c1 55%, #87ceeb 70%, #f4d03f 80%, #f0c97a 90%, #c8975a 100%);
+  min-height: 600px;
+  padding-bottom: 32px;
+  font-family: -apple-system, Arial, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.sky-art {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+}
+
+.sun-art {
+  position: absolute;
+  right: 14%;
+  top: 18px;
+  width: 52px; height: 52px;
+  background: #f9e31c;
+  border-radius: 50%;
+  box-shadow: 0 0 28px 10px rgba(249,227,28,0.55);
+  animation: sunGlow 4s ease-in-out infinite;
+}
+@keyframes sunGlow {
+  0%,100%{ box-shadow: 0 0 28px 10px rgba(249,227,28,0.55); }
+  50%{ box-shadow: 0 0 50px 20px rgba(249,227,28,0.75); }
+}
+
+.bird-art {
+  position: absolute;
+  font-size: 16px;
+  top: 28px;
+  animation: birdFly 20s linear infinite;
+}
+.bird-art:nth-child(3) { top: 18px; font-size: 12px; animation-delay: -9s; animation-duration: 26s; }
+@keyframes birdFly {
+  from { left: -40px; }
+  to { left: 110%; }
+}
+
+.cloud-art {
+  position: absolute;
+  background: rgba(255,255,255,0.2);
+  border-radius: 40px;
+  animation: cloudDrift linear infinite;
+}
+.cloud-art::after {
+  content:''; position:absolute;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+}
+.cl1 { width:70px;height:22px;top:14px;left:-80px;animation-duration:50s; }
+.cl1::after { width:38px;height:30px;top:-12px;left:12px; }
+.cl2 { width:50px;height:16px;top:44px;left:-60px;animation-duration:68s;animation-delay:-25s; }
+.cl2::after { width:26px;height:22px;top:-9px;left:8px; }
+@keyframes cloudDrift { from{transform:translateX(0)} to{transform:translateX(500px)} }
+
+.wave-area {
+  position: relative;
+  height: 36px;
+  overflow: hidden;
+  margin-top: -4px;
+}
+.wave-art {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 28px;
+  background: rgba(93,173,226,0.45);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  animation: waveRoll 6s ease-in-out infinite;
+}
+.wave-art.w2 {
+  bottom: 5px;
+  background: rgba(135,206,235,0.3);
+  animation-delay: -3s;
+  animation-duration: 8s;
+}
+@keyframes waveRoll {
+  0%{ transform:translateX(0); }
+  50%{ transform:translateX(-20%); }
+  100%{ transform:translateX(0); }
+}
+
+.header-box {
+  text-align: center;
+  padding: 10px 12px 8px;
+}
+.title-main {
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  line-height: 1.2;
+}
+.title-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.prog-area {
+  padding: 8px 14px 4px;
+}
+.prog-track {
+  background: rgba(0,0,0,0.25);
+  border-radius: 99px;
+  height: 9px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f9e31c, #f39c12);
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+.prog-txt {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 4px;
+}
+
+.sections { padding: 8px 10px 0; }
+
+.sec {
+  margin-bottom: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.22);
+}
+
+.sec-hd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: rgba(5,40,80,0.75);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sec-icon { font-size: 17px; line-height: 1; }
+.sec-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+}
+.sec-cnt {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-right: 4px;
+}
+.sec-arrow {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  transition: transform 0.25s;
+  line-height: 1;
+}
+.sec.open .sec-arrow { transform: rotate(180deg); }
+
+.sec-body {
+  background: rgba(8,52,100,0.82);
+  display: none;
+}
+.sec.open .sec-body { display: block; }
+
+.itm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.itm:active { background: rgba(255,255,255,0.06); }
+
+.chk {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: transparent;
+  transition: all 0.15s;
+}
+.itm.done .chk {
+  background: #f9e31c;
+  border-color: #f9e31c;
+  color: #083d63;
+}
+.itm-lbl {
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.3;
+  transition: all 0.15s;
+}
+.itm.done .itm-lbl {
+  color: rgba(255,255,255,0.35);
+  text-decoration: line-through;
+}
+
+.btns {
+  text-align: center;
+  padding: 12px 10px 0;
+}
+.reset-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  padding: 7px 20px;
+  border-radius: 99px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.reset-btn:active { background: rgba(255,255,255,0.22); }
+
+.tip-txt {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+  margin-top: 8px;
+  padding: 0 12px;
+}
+
+.confetti-el {
+  position: absolute;
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(700px) rotate(720deg); opacity: 0; }
+}
+</style>
+
+<div class="wrap" id="wrap">
+  <div class="sky-art">
+    <div class="sun-art"></div>
+    <div class="bird-art">🕊</div>
+    <div class="bird-art">🕊</div>
+    <div class="cloud-art cl1"></div>
+    <div class="cloud-art cl2"></div>
+  </div>
+  <div class="wave-area">
+    <div class="wave-art"></div>
+    <div class="wave-art w2"></div>
+  </div>
+
+  <div class="header-box">
+    <div class="title-main">⛱️ Bagaj la Mare 🌊</div>
+    <div class="title-sub">2 Mai · 17–20 iulie · Apasă să bifezi!</div>
+  </div>
+
+  <div class="prog-area">
+    <div class="prog-track"><div class="prog-fill" id="pbar"></div></div>
+    <div class="prog-txt" id="ptxt">0 / 0 bifate</div>
+  </div>
+
+  <div class="sections" id="secs"></div>
+
+  <div class="btns">
+    <button class="reset-btn" onclick="resetAll()">↺ Resetează tot</button>
+  </div>
+  <div class="tip-txt">Apasă pe titlu să deschizi categoria</div>
+</div>
+
+<script>
+var DATA = [
+  { icon:"📄", title:"Documente & esențiale", items:["Buletin / carte de identitate","Card bancar + puțin cash","Telefon + încărcător","Power bank","Căști","Confirmare cazare (offline)"] },
+  { icon:"☀️", title:"Protecție solară", items:["Cremă SPF 50+ pentru față","Cremă SPF 30–50 pentru corp","After-sun / loțiune calmantă","Spray anti-țânțari","Ochelari de soare UV","Pălărie de soare / șapcă"] },
+  { icon:"👗", title:"Haine — topuri & rochii", items:["3 tricouri de bumbac","2 topuri subțiri","1 rochie casual de zi","1 rochie de seară / maxi","1 set pijamale","Cardigan ușor / kimono","Salopetă de plajă","Bluză cu umeri goi"] },
+  { icon:"👖", title:"Haine — jos & plajă", items:["2 pantaloni scurți","1 fustă de vară","1 pantalon lung (seară)","2 costume de baie","1 pareo / sarong","Prosop de plajă mare"] },
+  { icon:"🩲", title:"Lenjerie & șosete", items:["5 perechi lenjerie intimă","3 sutiene / bustiere","3 perechi șosete scurte","1 body sau top sport"] },
+  { icon:"👟", title:"Încălțăminte", items:["Șlapi de plajă","Sandale de plimbare","Adidași / balerini","Papuci / sandale de seară"] },
+  { icon:"🧴", title:"Igienă & cosmetice", items:["Șampon + balsam","Gel de duș","Deodorant","Periuță + pastă dinți","Apă micelară / demachiant","Cremă hidratantă față","Balsam buze cu SPF","Aparat de ras","Elastice păr + agrafe","Foarfecă unghii"] },
+  { icon:"💊", title:"Medicamente", items:["Paracetamol / Ibuprofen","Antidiareic (Smecta)","Antihistaminic","Panthenol (arsuri solare)","Plasturi + dezinfectant","Medicamentele personale"] },
+  { icon:"🎒", title:"Geantă de plajă", items:["Geantă / rucsac plajă","Sticlă de apă reutilizabilă","Gustări / fructe","Carte sau e-reader","Husă waterproof telefon","Saltea gonflabilă (opțional)"] },
+  { icon:"🔌", title:"Tech & diverse", items:["Adaptor / prelungitor","Power bank încărcat","Pungi resigilabile (ude)","Pungi pentru rufe murdare","Aparat foto / GoPro","Mască dormit + dopuri urechi"] }
+];
+
+var state = {};
+var total = 0;
+
+try { state = JSON.parse(localStorage.getItem('bagaj_mare_v3') || '{}'); } catch(e){}
+function save() { try { localStorage.setItem('bagaj_mare_v3', JSON.stringify(state)); } catch(e){} }
+
+function countDone() { return Object.values(state).filter(Boolean).length; }
+
+function updateProg() {
+  var done = countDone();
+  var pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('ptxt').textContent = done + ' / ' + total + ' bifate';
+  if (done === total && total > 0) celebrate();
+}
+
+function getCount(si) {
+  var done = 0;
+  DATA[si].items.forEach(function(_, ii) { if (state[si+'_'+ii]) done++; });
+  return done + '/' + DATA[si].items.length;
+}
+
+function build() {
+  total = 0;
+  var secs = document.getElementById('secs');
+  secs.innerHTML = '';
+
+  DATA.forEach(function(sec, si) {
+    total += sec.items.length;
+    var div = document.createElement('div');
+    div.className = 'sec';
+    div.id = 'sec' + si;
+
+    var hd = document.createElement('div');
+    hd.className = 'sec-hd';
+    hd.innerHTML = '<span class="sec-icon">' + sec.icon + '</span>' +
+      '<span class="sec-title">' + sec.title + '</span>' +
+      '<span class="sec-cnt" id="cnt' + si + '">' + getCount(si) + '</span>' +
+      '<span class="sec-arrow">▾</span>';
+    hd.onclick = function() { div.classList.toggle('open'); };
+
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+
+    sec.items.forEach(function(item, ii) {
+      var key = si + '_' + ii;
+      var itm = document.createElement('div');
+      itm.className = 'itm' + (state[key] ? ' done' : '');
+      itm.id = 'itm' + key;
+      itm.innerHTML = '<div class="chk" id="chk' + key + '">' + (state[key] ? '✓' : '') + '</div>' +
+        '<div class="itm-lbl">' + item + '</div>';
+      itm.onclick = function() {
+        state[key] = !state[key];
+        itm.classList.toggle('done', state[key]);
+        document.getElementById('chk' + key).textContent = state[key] ? '✓' : '';
+        save();
+        document.getElementById('cnt' + si).textContent = getCount(si);
+        updateProg();
+      };
+      body.appendChild(itm);
+    });
+
+    div.appendChild(hd);
+    div.appendChild(body);
+    secs.appendChild(div);
+
+    if (si === 0) div.classList.add('open');
+  });
+
+  updateProg();
+}
+
+function resetAll() {
+  if (!confirm('Resetezi toate bifele?')) return;
+  state = {};
+  save();
+  total = 0;
+  build();
+}
+
+function celebrate() {
+  var colors = ['#f9e31c','#5dade2','#fff','#f39c12','#2ecc71'];
+  var wrap = document.getElementById('wrap');
+  for (var i = 0; i < 40; i++) {
+    (function(i) {
+      setTimeout(function() {
+        var el = document.createElement('div');
+        el.className = 'confetti-el';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = '0px';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.2 + Math.random() * 2) + 's';
+        el.style.animationDelay = '0s';
+        wrap.appendChild(el);
+        setTimeout(function() { el.remove(); }, 3200);
+      }, i * 40);
+    })(i);
+  }
+}
+
+build();
+</script>
